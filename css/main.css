@@ -1,0 +1,25 @@
+:root {
+  /* Color primitives */
+  --neutral-900: #333d4b;
+  --teal-600: #0e8684;
+  --orange-200: #fdd6ba;
+  /* …the rest of the neutrals + teal-300… */
+
+  /* Semantic colors (point at primitives) */
+  --clr-text: var(--neutral-900);
+  --clr-primary: var(--teal-600);
+  --clr-accent: var(--orange-200);
+  --clr-bg: var(--neutral-50);
+  /* …add more intents as you discover you need them… */
+
+  /* Typography primitives */
+  --ff-heading: "Fraunces", serif;
+  --ff-body: "Barlow", sans-serif;
+  --fw-black: 900;
+
+  /* Spacing (rem) */
+  --space-400: 2rem; /* 32px */
+
+  /* Radius (px) */
+  --radius-10: 10px;
+}
