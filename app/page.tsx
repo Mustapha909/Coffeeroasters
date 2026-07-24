@@ -62,17 +62,29 @@ export default function HomePage() {
       </section>
 
       <section className="py-8">
-        <h2>How it works</h2>
-        <ol className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <h2 className="mb-10 text-preset-3 text-neutral-500">How it works</h2>
+        <ol className="relative grid grid-cols-1 gap-12 md:grid-cols-3">
+          <span
+            aria-hidden="true"
+            className="absolute left-4 right-1/3 top-4 hidden h-0.5 bg-orange-200 md:block"
+          />
           {howItWorks.map((step) => (
-            <li key={step.number}>
-              <span>{step.number}</span>
-              <h3>{step.title}</h3>
+            <li key={step.number} className="flex flex-col">
+              <span
+                aria-hidden="true"
+                className="relative mb-10 hidden size-8 rounded-full border-2 border-teal-600 bg-neutral-50 md:block"
+              />
+              <span className="mb-6 font-heading text-5xl font-black text-orange-200">
+                {step.number}
+              </span>
+              <h3 className="mb-6 text-preset-4">{step.title}</h3>
               <p>{step.description}</p>
             </li>
           ))}
         </ol>
-        <PlanButton />
+        <div className="mt-14">
+          <PlanButton />
+        </div>
       </section>
     </>
   );

@@ -13,9 +13,21 @@ export const navLinks = [
 ] as const;
 
 export const socialLinks = [
-  { href: "#", label: "Facebook", icon: "/assets/shared/desktop/icon-facebook.svg" },
-  { href: "#", label: "Instagram", icon: "/assets/shared/desktop/icon-instagram.svg" },
-  { href: "#", label: "Twitter", icon: "/assets/shared/desktop/icon-twitter.svg" },
+  {
+    href: "#",
+    label: "Facebook",
+    icon: "/assets/shared/desktop/icon-facebook.svg",
+  },
+  {
+    href: "#",
+    label: "Instagram",
+    icon: "/assets/shared/desktop/icon-instagram.svg",
+  },
+  {
+    href: "#",
+    label: "Twitter",
+    icon: "/assets/shared/desktop/icon-twitter.svg",
+  },
 ] as const;
 
 /* ------------------------------------------------------------------ Home */
@@ -139,12 +151,14 @@ export const planSteps: readonly PlanStep[] = [
       {
         value: "filter",
         title: "Filter",
-        description: "For pour over or drip methods like Aeropress, Chemex, and V60",
+        description:
+          "For pour over or drip methods like Aeropress, Chemex, and V60",
       },
       {
         value: "espresso",
         title: "Espresso",
-        description: "Dense and finely ground beans for an intense, flavorful experience",
+        description:
+          "Dense and finely ground beans for an intense, flavorful experience",
       },
     ],
   },
@@ -156,17 +170,20 @@ export const planSteps: readonly PlanStep[] = [
       {
         value: "single-origin",
         title: "Single origin",
-        description: "Distinct, high quality coffee from a specific family-owned farm",
+        description:
+          "Distinct, high quality coffee from a specific family-owned farm",
       },
       {
         value: "decaf",
         title: "Decaf",
-        description: "Just like regular coffee, except the caffeine has been removed",
+        description:
+          "Just like regular coffee, except the caffeine has been removed",
       },
       {
         value: "blended",
         title: "Blended",
-        description: "Combination of two or three dark roasted beans of organic coffees",
+        description:
+          "Combination of two or three dark roasted beans of organic coffees",
       },
     ],
   },
@@ -178,17 +195,20 @@ export const planSteps: readonly PlanStep[] = [
       {
         value: "250g",
         title: "250g",
-        description: "Perfect for the solo drinker. Yields about 12 delicious cups.",
+        description:
+          "Perfect for the solo drinker. Yields about 12 delicious cups.",
       },
       {
         value: "500g",
         title: "500g",
-        description: "Perfect option for a couple. Yields about 40 delectable cups.",
+        description:
+          "Perfect option for a couple. Yields about 40 delectable cups.",
       },
       {
         value: "1000g",
         title: "1000g",
-        description: "Perfect for offices and events. Yields about 90 delightful cups.",
+        description:
+          "Perfect for offices and events. Yields about 90 delightful cups.",
       },
     ],
   },
@@ -205,12 +225,14 @@ export const planSteps: readonly PlanStep[] = [
       {
         value: "filter",
         title: "Filter",
-        description: "For drip or pour-over coffee methods such as V60 or Aeropress",
+        description:
+          "For drip or pour-over coffee methods such as V60 or Aeropress",
       },
       {
         value: "cafetiere",
         title: "Cafetiére",
-        description: "Course ground beans specially suited for french press coffee",
+        description:
+          "Course ground beans specially suited for french press coffee",
       },
     ],
   },
@@ -237,3 +259,16 @@ export const planSteps: readonly PlanStep[] = [
     ],
   },
 ];
+
+export const pricePerShipment: Record<string, Record<string, number>> = {
+  "250g": { weekly: 720, biweekly: 960, monthly: 1200 },
+  "500g": { weekly: 1300, biweekly: 1750, monthly: 2200 },
+  "1000g": { weekly: 2200, biweekly: 3200, monthly: 4200 },
+};
+
+/** Shipments per month — the multiplier for the modal's monthly total. */
+export const shipmentsPerMonth: Record<string, number> = {
+  weekly: 4,
+  biweekly: 2,
+  monthly: 1,
+};
