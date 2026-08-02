@@ -117,17 +117,22 @@ export default function PlanBuilder() {
   }
 
   return (
-    <div className="py-16 lg:grid lg:grid-cols-[15rem_1fr] lg:gap-20 lg:py-24">
+    <div className="py-16 lg:mx-auto lg:grid lg:max-w-[1110px] lg:grid-cols-[15rem_1fr] lg:gap-20 lg:py-24">
       <nav
         aria-label="Plan steps"
         className="mb-16 lg:sticky lg:top-12 lg:mb-0 lg:self-start"
       >
-        <ol className="flex flex-col gap-4 divide-y divide-neutral-500/25">
+        <ol className="flex flex-col gap-4">
           {planSteps.map((step, index) => {
             const isAnswered = selections[step.name] !== null;
 
             return (
-              <li key={step.name} className="pt-4 first:pt-0">
+              <li
+                key={step.name}
+                className={
+                  index > 0 ? "border-t border-neutral-500/25 pt-4" : ""
+                }
+              >
                 <button
                   type="button"
                   onClick={() => revealGroup(step.name)}
@@ -176,7 +181,7 @@ export default function PlanBuilder() {
               <div
                 id={panelId}
                 hidden={!isOpen}
-                className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3"
+                className="mt-8 flex flex-col gap-3 md:flex-row"
               >
                 {step.options.map((option) => {
                   const isSelected = selections[step.name] === option.value;
@@ -184,7 +189,7 @@ export default function PlanBuilder() {
                   return (
                     <label
                       key={option.value}
-                      className={`flex cursor-pointer flex-col gap-3 rounded-lg p-5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal-600 ${
+                      className={`flex w-full cursor-pointer flex-col gap-3 rounded-lg p-4 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal-600 md:aspect-square md:min-w-0 md:max-w-[180px] md:flex-1 md:p-5 ${
                         isSelected
                           ? "bg-teal-600 text-white"
                           : "bg-neutral-100 hover:bg-teal-300"
@@ -238,7 +243,7 @@ export default function PlanBuilder() {
           onClick={(event) => {
             if (event.target === dialogRef.current) dialogRef.current.close();
           }}
-          className="w-[calc(100%-2rem)] max-w-[540px] rounded-lg p-0 backdrop:bg-neutral-900/60"
+          className="m-auto w-[calc(100%-2rem)] max-w-[540px] rounded-lg p-0 backdrop:bg-neutral-900/60"
         >
           <h2
             id="order-summary-title"
