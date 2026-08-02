@@ -97,7 +97,7 @@
   margin-inline: auto;
   max-width: var(--container-site);
   padding-inline: 1rem;
-  padding-block: 2rem;
+  padding-block: 1rem;
 
   @media (width >= 768px) {
     padding-inline: 2rem;

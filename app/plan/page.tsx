@@ -19,11 +19,11 @@ export default function PlanPage() {
         </div>
       </section>
 
-      <section className="rounded-10 bg-neutral-900 px-6 py-16 text-white md:px-14 lg:px-24 lg:py-20">
+      <section className="mt-16 rounded-10 bg-neutral-900 px-6 py-16 text-white md:px-14 lg:mt-24 lg:px-24 lg:py-20">
         <ol className="relative grid grid-cols-1 gap-12 md:grid-cols-3">
           <span
             aria-hidden="true"
-            className="absolute left-4 right-1/3 top-4 hidden h-0.5 bg-neutral-500 md:block"
+            className="absolute left-4 right-[calc(100%/3-3rem)] top-4 hidden h-0.5 bg-neutral-500 md:block"
           />
           {howItWorks.map((step) => (
             <li

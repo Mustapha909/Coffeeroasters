@@ -122,12 +122,12 @@ export default function PlanBuilder() {
         aria-label="Plan steps"
         className="mb-16 lg:sticky lg:top-12 lg:mb-0 lg:self-start"
       >
-        <ol className="flex flex-col gap-4 border-t border-neutral-500/25 pt-4">
+        <ol className="flex flex-col gap-4 divide-y divide-neutral-500/25">
           {planSteps.map((step, index) => {
             const isAnswered = selections[step.name] !== null;
 
             return (
-              <li key={step.name}>
+              <li key={step.name} className="pt-4 first:pt-0">
                 <button
                   type="button"
                   onClick={() => revealGroup(step.name)}
@@ -135,7 +135,9 @@ export default function PlanBuilder() {
                     isAnswered ? "text-neutral-900" : "text-neutral-500"
                   }`}
                 >
-                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={isAnswered ? "text-teal-600" : ""}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   <span>{step.label}</span>
                 </button>
               </li>
@@ -182,7 +184,7 @@ export default function PlanBuilder() {
                   return (
                     <label
                       key={option.value}
-                      className={`flex cursor-pointer flex-col gap-6 rounded-lg p-6 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal-600 ${
+                      className={`flex cursor-pointer flex-col gap-3 rounded-lg p-5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal-600 ${
                         isSelected
                           ? "bg-teal-600 text-white"
                           : "bg-neutral-100 hover:bg-teal-300"

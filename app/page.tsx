@@ -17,11 +17,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-8">
-        <h2 className="mb-8 text-center text-preset-2 text-neutral-500">
+      <section className="py-16 lg:py-24">
+        <h2 className="bg-linear-to-b from-neutral-500 to-neutral-50 bg-clip-text text-center font-heading text-[clamp(2.5rem,11vw,9.375rem)] leading-none font-black lowercase text-transparent">
           Our collection
         </h2>
-        <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <ul
+          role="list"
+          className="-mt-2 mx-auto flex max-w-[1040px] flex-col items-center gap-16 md:-mt-6 md:items-stretch md:gap-20 lg:-mt-10 lg:grid lg:grid-cols-4 lg:justify-items-center lg:gap-8"
+        >
           {coffees.map((coffee) => (
             <Card
               key={coffee.name}
@@ -29,14 +32,16 @@ export default function HomePage() {
               imageAlt={`${coffee.name} Coffee`}
               title={coffee.name}
               description={coffee.description}
-              imageClassName="mb-6 max-h-[280px] object-contain"
-              titleClassName="mb-2 text-preset-5"
+              className="grid max-w-[220px] grid-cols-1 justify-items-center gap-2 text-center md:max-w-none md:grid-cols-[auto_1fr] md:grid-rows-[auto_auto] md:items-center md:justify-items-start md:gap-x-8 md:gap-y-1 md:text-left lg:max-w-[220px] lg:grid-cols-1 lg:grid-rows-none lg:justify-items-center lg:gap-2 lg:text-center"
+              imageClassName="mb-6 h-[190px] w-auto object-contain md:row-span-2 md:mb-0 md:h-[150px] lg:mb-6 lg:h-[240px]"
+              titleClassName="mb-2 text-preset-5 md:mb-1 lg:mb-2"
             />
           ))}
         </ul>
       </section>
+
       <section className="py-8">
-        <div className="rounded-10 bg-neutral-900 px-6 pt-16 pb-16 text-center text-white md:px-16 lg:px-24 lg:pb-40">
+        <div className="rounded-10 bg-neutral-900 px-6 pt-16 pb-16 text-center text-white md:px-16 md:pb-40 lg:px-24">
           <h2 className="mb-6 text-preset-2">Why choose us?</h2>
           <p className="mx-auto max-w-135">
             A large part of our role is choosing which particular coffees will
@@ -46,15 +51,15 @@ export default function HomePage() {
           </p>
         </div>
 
-        <ul className="-mt-8 grid grid-cols-1 gap-8 px-6 md:px-12 lg:-mt-32 lg:grid-cols-3 lg:px-16">
+        <ul className="-mt-8 grid grid-cols-1 gap-8 px-6 md:px-12 md:-mt-32 lg:grid-cols-3 lg:px-16">
           {benefits.map((benefit) => (
             <Card
               key={benefit.title}
               image={benefit.icon}
               title={benefit.title}
               description={benefit.description}
-              className="flex flex-col items-center gap-6 rounded-10 bg-teal-600 px-8 py-12 text-center md:flex-row md:gap-8 md:px-12 md:text-left lg:flex-col lg:gap-6 lg:px-8 lg:text-center"
-              imageClassName="h-14 shrink-0"
+              className="flex flex-col items-center gap-8 rounded-10 bg-teal-600 px-10 py-14 text-center"
+              imageClassName="h-20 shrink-0"
               titleClassName="text-preset-4"
             />
           ))}
@@ -66,7 +71,7 @@ export default function HomePage() {
         <ol className="relative grid grid-cols-1 gap-12 md:grid-cols-3">
           <span
             aria-hidden="true"
-            className="absolute left-4 right-1/3 top-4 hidden h-0.5 bg-orange-200 md:block"
+            className="absolute left-4 right-[calc(100%/3-3rem)] top-4 hidden h-0.5 bg-orange-200 md:block"
           />
           {howItWorks.map((step) => (
             <li key={step.number} className="flex flex-col">
